@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vigneshwaran P — Embedded Systems &amp; IoT Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a1512;
+    --panel:#0f1d18;
+    --panel-2:#132620;
+    --line: rgba(159,201,184,0.14);
+    --mint:#5fd3a1;
+    --mint-dim: rgba(95,211,161,0.35);
+    --copper:#c98a53;
+    --text:#eaf3ee;
+    --text-dim:#8fa89c;
+    --text-faint:#5b6f66;
+    --radius: 3px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-attachment: fixed;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--mint-dim); color:var(--text);}
+
+  /* ---- trace rail navigation ---- */
+  .rail{
+    position:fixed;
+    left:28px; top:0; bottom:0;
+    width:20px;
+    display:flex; flex-direction:column; align-items:center;
+    z-index:40;
+    padding:60px 0;
+  }
+  .rail-line{
+    position:absolute; top:60px; bottom:60px; left:50%;
+    width:1px; background:var(--line); transform:translateX(-50%);
+  }
+  .rail-fill{
+    position:absolute; top:60px; left:50%; width:1px; background:var(--mint);
+    transform:translateX(-50%); height:0%; transition:height .25s ease-out;
+  }
+  .rail-dot{
+    position:relative; width:9px; height:9px; border-radius:50%;
+    background:var(--panel-2); border:1px solid var(--text-faint);
+    margin-bottom:auto; z-index:2; cursor:pointer;
+    transition:all .25s ease;
+  }
+  .rail-dot:not(:last-child){margin-bottom:0;}
+  .rail-dots{position:relative; display:flex; flex-direction:column; justify-content:space-between; height:100%; width:100%; align-items:center;}
+  .rail-dot.active{background:var(--mint); border-color:var(--mint); box-shadow:0 0 8px 1px var(--mint-dim);}
+  .rail-dot .tip{
+    position:absolute; left:20px; top:50%; transform:translateY(-50%);
+    font-family:var(--mono); font-size:10px; letter-spacing:.06em;
+    color:var(--text-dim); white-space:nowrap; opacity:0; pointer-events:none;
+    transition:opacity .2s ease;
+  }
+  .rail-dot:hover .tip{opacity:1;}
+  @media (max-width: 860px){ .rail{display:none;} }
+
+  .wrap{max-width:880px; margin:0 auto; padding:0 32px;}
+  @media (max-width: 860px){ .wrap{padding:0 22px;} }
+  body{padding-left:76px;}
+  @media (max-width: 860px){ body{padding-left:0;} }
+
+  /* ---- hero ---- */
+  .hero{
+    min-height:92vh; display:flex; flex-direction:column; justify-content:center;
+    padding:120px 0 80px;
+  }
+  .status{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--mint); margin-bottom:28px; width:fit-content;
+    border:1px solid var(--mint-dim); padding:6px 12px; border-radius:20px;
+  }
+  .led{width:7px; height:7px; border-radius:50%; background:var(--mint); box-shadow:0 0 6px 2px var(--mint-dim); animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .hero h1{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(42px, 8vw, 78px); line-height:0.98; letter-spacing:-.01em;
+    text-transform:uppercase;
+  }
+  .hero h1 span{color:var(--mint);}
+  .tagline{
+    font-family:var(--mono); font-size:clamp(13px,2vw,16px); color:var(--copper);
+    letter-spacing:.04em; margin-top:18px; text-transform:uppercase;
+  }
+  .hero-desc{max-width:560px; color:var(--text-dim); margin-top:22px; font-size:15.5px;}
+  .hero-links{display:flex; flex-wrap:wrap; gap:14px; margin-top:34px;}
+  .btn{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.03em;
+    padding:11px 18px; border:1px solid var(--line); border-radius:var(--radius);
+    text-decoration:none; color:var(--text); transition:all .2s ease;
+    background:var(--panel);
+  }
+  .btn:hover{border-color:var(--mint); color:var(--mint); box-shadow:0 0 0 1px var(--mint-dim);}
+  .btn.primary{background:var(--mint); color:#04120c; border-color:var(--mint); font-weight:600;}
+  .btn.primary:hover{box-shadow:0 0 14px var(--mint-dim); color:#04120c;}
+
+  .waveform{margin-top:56px; width:100%; max-width:520px; height:52px; opacity:.85;}
+  .waveform path{
+    fill:none; stroke:var(--mint); stroke-width:1.5;
+    stroke-dasharray:900; stroke-dashoffset:900;
+    animation:draw 2.2s ease-out .3s forwards;
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+
+  /* ---- module sections ---- */
+  .module{padding:64px 0; border-top:1px solid var(--line);}
+  .module-label{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--copper); margin-bottom:26px; display:flex; align-items:center; gap:10px;
+  }
+  .module-label::after{content:''; flex:1; height:1px; background:var(--line);}
+  h2.h{font-family:var(--display); font-size:clamp(24px,3.4vw,32px); font-weight:600; margin-bottom:18px; letter-spacing:-.01em;}
+
+  .about-text{max-width:640px; color:var(--text-dim); font-size:15.5px;}
+  .about-text strong{color:var(--text); font-weight:500;}
+
+  /* ---- BOM table ---- */
+  table.bom{width:100%; border-collapse:collapse; font-size:14px;}
+  table.bom tr{border-bottom:1px solid var(--line);}
+  table.bom tr:last-child{border-bottom:none;}
+  table.bom td{padding:14px 10px; vertical-align:top;}
+  table.bom td:first-child{
+    font-family:var(--mono); font-size:11px; color:var(--copper); text-transform:uppercase;
+    letter-spacing:.05em; width:200px; white-space:nowrap; padding-right:24px;
+  }
+  table.bom td:last-child{color:var(--text-dim);}
+  table.bom .chip{
+    display:inline-block; background:var(--panel-2); border:1px solid var(--line);
+    color:var(--text); font-family:var(--mono); font-size:12px; padding:4px 9px;
+    border-radius:var(--radius); margin:3px 6px 3px 0;
+  }
+  @media (max-width:600px){
+    table.bom td:first-child{width:auto; display:block; padding-right:0; padding-bottom:4px;}
+    table.bom tr{display:block; padding:14px 0;}
+    table.bom td{display:block; padding:2px 0;}
+  }
+
+  /* ---- projects ---- */
+  .project-grid{display:grid; gap:18px;}
+  .project-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:6px;
+    padding:26px 28px; transition:border-color .2s ease, transform .2s ease;
+  }
+  .project-card:hover{border-color:var(--mint-dim); transform:translateY(-2px);}
+  .project-eyebrow{
+    font-family:var(--mono); font-size:11px; color:var(--mint); letter-spacing:.08em;
+    margin-bottom:10px;
+  }
+  .project-card h3{font-family:var(--display); font-size:19px; font-weight:600; margin-bottom:10px;}
+  .stack{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px;}
+  .stack span{
+    font-family:var(--mono); font-size:11px; color:var(--text-dim);
+    border:1px solid var(--line); padding:3px 8px; border-radius:12px;
+  }
+  .project-card ul{padding-left:18px; color:var(--text-dim); font-size:14.5px;}
+  .project-card ul li{margin-bottom:5px;}
+  .project-card ul li::marker{color:var(--mint);}
+
+  /* ---- experience timeline ---- */
+  .timeline{position:relative; padding-left:26px;}
+  .timeline::before{content:''; position:absolute; left:4px; top:6px; bottom:6px; width:1px; background:var(--line);}
+  .t-node{position:relative; padding-bottom:34px;}
+  .t-node:last-child{padding-bottom:0;}
+  .t-node::before{
+    content:''; position:absolute; left:-26px; top:4px; width:9px; height:9px;
+    border-radius:50%; background:var(--bg); border:2px solid var(--mint);
+  }
+  .t-date{font-family:var(--mono); font-size:11px; color:var(--copper); letter-spacing:.05em; text-transform:uppercase;}
+  .t-node h3{font-family:var(--display); font-size:17px; font-weight:600; margin:6px 0 8px;}
+  .t-node h3 em{color:var(--text-dim); font-style:normal; font-weight:400; font-size:14px;}
+  .t-node ul{padding-left:18px; color:var(--text-dim); font-size:14.5px;}
+  .t-node ul li{margin-bottom:5px;}
+  .t-node ul li::marker{color:var(--mint);}
+
+  /* ---- education / certs / achievements ---- */
+  .edu-item{margin-bottom:20px;}
+  .edu-item:last-child{margin-bottom:0;}
+  .edu-item h3{font-family:var(--display); font-size:16.5px; font-weight:600;}
+  .edu-item p{color:var(--text-dim); font-size:14px; margin-top:3px;}
+  .edu-item .t-date{display:block; margin-top:4px;}
+
+  .cert-list{list-style:none;}
+  .cert-list li{
+    display:flex; justify-content:space-between; gap:16px;
+    padding:12px 0; border-bottom:1px solid var(--line); font-size:14.5px;
+  }
+  .cert-list li:last-child{border-bottom:none;}
+  .cert-list .c-date{font-family:var(--mono); font-size:11.5px; color:var(--copper); white-space:nowrap;}
+
+  .ach-list{list-style:none;}
+  .ach-list li{padding:6px 0; color:var(--text-dim); font-size:14.5px; display:flex; gap:10px;}
+  .ach-list li::before{content:'▸'; color:var(--mint);}
+
+  /* ---- contact footer ---- */
+  .contact{text-align:left;}
+  .contact h2{font-family:var(--display); font-size:clamp(26px,4vw,38px); font-weight:600; max-width:560px;}
+  .contact p{color:var(--text-dim); margin-top:14px; max-width:480px;}
+  footer.foot{padding:36px 0 60px; font-family:var(--mono); font-size:11.5px; color:var(--text-faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+</style>
+</head>
+<body>
+
+<nav class="rail" aria-label="Section navigation">
+  <div class="rail-dots" id="railDots">
+    <div class="rail-line"></div>
+    <div class="rail-fill" id="railFill"></div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero" id="hero">
+    <div class="status"><span class="led"></span> Open to embedded &amp; IoT roles</div>
+    <h1>VIGNESHWARAN <span>P</span></h1>
+    <p class="tagline">Embedded Systems · IoT · Wireless Communication</p>
+    <p class="hero-desc">Final-year ECE student who builds things that sense, connect, and respond — from PIC and ESP32 circuits to full IoT pipelines. Hands-on across three hardware internships, with a growing focus on where embedded systems meet secure, connected infrastructure.</p>
+    <div class="hero-links">
+      <a class="btn primary" href="mailto:vignem1239@gmail.com">Email me</a>
+      <a class="btn" href="https://linkedin.com/in/p-vigneshwaran" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/vignesh2k6-tech" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <svg class="waveform" viewBox="0 0 520 52" preserveAspectRatio="none">
+      <path d="M0,26 L40,26 L55,6 L75,46 L95,6 L115,46 L135,26 L175,26 L190,10 L205,42 L220,26 L260,26 L300,26 L315,6 L335,46 L355,26 L520,26" />
+    </svg>
+  </header>
+
+  <section id="about" class="module">
+    <div class="module-label">MOD.01 — PROFILE</div>
+    <p class="about-text">Currently completing a <strong>B.E. in Electronics and Communication Engineering</strong> at SNS College of Technology, Coimbatore (CGPA 8.90 through 6th semester). Practical experience spans <strong>embedded hardware design, IoT systems, sensor interfacing, and microcontroller programming</strong>, built through three industry internships and independent projects. Comfortable moving between circuit simulation, firmware, and the cloud/automation layer that turns sensor data into something useful — and increasingly interested in the security side of connected systems.</p>
+  </section>
+
+  <section id="skills" class="module">
+    <div class="module-label">MOD.02 — BILL OF MATERIALS</div>
+    <table class="bom">
+      <tr><td>Languages</td><td><span class="chip">Embedded C</span><span class="chip">Python</span><span class="chip">Verilog</span><span class="chip">MATLAB</span></td></tr>
+      <tr><td>Microcontrollers</td><td><span class="chip">Arduino Uno/Nano</span><span class="chip">ESP32</span><span class="chip">PIC16F877A</span><span class="chip">Sensor Interfacing</span></td></tr>
+      <tr><td>IoT &amp; Automation</td><td><span class="chip">IoT</span><span class="chip">ThingSpeak</span><span class="chip">n8n</span><span class="chip">Real-Time Monitoring</span></td></tr>
+      <tr><td>Protocols</td><td><span class="chip">UART</span><span class="chip">SPI</span><span class="chip">I2C</span></td></tr>
+      <tr><td>Hardware &amp; Tools</td><td><span class="chip">Proteus 8</span><span class="chip">MPLAB IDE</span><span class="chip">Multisim</span><span class="chip">Arduino IDE</span><span class="chip">VS Code</span></td></tr>
+      <tr><td>Core Areas</td><td><span class="chip">Embedded Systems</span><span class="chip">VLSI Basics</span><span class="chip">Artificial Intelligence</span></td></tr>
+    </table>
+  </section>
+
+  <section id="projects" class="module">
+    <div class="module-label">MOD.03 — PROJECTS</div>
+    <div class="project-grid">
+
+      <article class="project-card">
+        <div class="project-eyebrow">U1 · STUDY-AI</div>
+        <h3>AI Powered Study Buddy</h3>
+        <div class="stack"><span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>OpenAI API</span></div>
+        <ul>
+          <li>Full-stack web app providing personalized study assistance and support for student learning.</li>
+          <li>Integrated the OpenAI API through a REST backend for AI content generation and interactive learning support.</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <div class="project-eyebrow">U2 · SMART-FARM</div>
+        <h3>AI Smart Farmer</h3>
+        <div class="stack"><span>ESP32</span><span>n8n</span><span>ThingSpeak</span><span>Wi-Fi</span><span>Sensor Integration</span></div>
+        <ul>
+          <li>IoT-based smart farming system for automated, real-time monitoring of agricultural parameters.</li>
+          <li>n8n workflow automation paired with ThingSpeak for live data monitoring and automated alerts.</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <div class="project-eyebrow">U3 · THIRD-EYE</div>
+        <h3>Third Eye for Blind Person Using AI</h3>
+        <div class="stack"><span>Arduino Pro Mini 328</span><span>Ultrasonic Sensor</span><span>Object Detection</span><span>Voice Assistance</span></div>
+        <ul>
+          <li>Assistive system identifying objects, people, and obstacles to give real-time environmental awareness.</li>
+          <li>Voice assistance and real-time alerts to help visually impaired users navigate safely and independently.</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="experience" class="module">
+    <div class="module-label">MOD.04 — EXPERIENCE TRACE</div>
+    <div class="timeline">
+
+      <div class="t-node">
+        <div class="t-date">Jun 2026</div>
+        <h3>Embedded Hardware Design Intern <em>· Crapersoft</em></h3>
+        <ul>
+          <li>Hands-on with PIC16F877A-based embedded systems via circuit simulation in Proteus and MPLAB IDE — pin configuration, peripherals, hardware interfacing.</li>
+          <li>Practiced LED, LCD, 7-segment, and relay interfacing; implemented and tested UART, SPI, and I2C protocols with exposure to master–slave communication and debugging.</li>
+        </ul>
+      </div>
+
+      <div class="t-node">
+        <div class="t-date">Jun 2025</div>
+        <h3>Arduino Programming Intern <em>· EMATIX Embedded &amp; Software Solutions</em></h3>
+        <ul>
+          <li>Developed and tested Arduino-based embedded applications with hands-on microcontroller programming and hardware integration.</li>
+          <li>Worked on sensor interfacing and embedded hardware implementation, including circuit testing and debugging.</li>
+        </ul>
+      </div>
+
+      <div class="t-node">
+        <div class="t-date">Jul – Aug 2024</div>
+        <h3>Embedded Systems &amp; IoT Intern <em>· TechUC Automation</em></h3>
+        <ul>
+          <li>Worked with ESP32, Arduino, and ESP8266 on circuit design, simulation, sensor interfacing, and basic control logic.</li>
+          <li>Strengthened hardware-software integration, real-time testing, hardware debugging, and cloud integration.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="education" class="module">
+    <div class="module-label">MOD.05 — EDUCATION</div>
+    <div class="edu-item">
+      <h3>B.E., Electronics and Communication Engineering</h3>
+      <p>SNS College of Technology, Coimbatore · CGPA 8.90 (through 6th semester)</p>
+      <span class="t-date">Sep 2023 – May 2027</span>
+    </div>
+    <div class="edu-item">
+      <h3>Higher Secondary Certificate (HSC)</h3>
+      <p>Government Model School, Tiruchirapalli District · 77%</p>
+      <span class="t-date">Jun 2022 – Apr 2023</span>
+    </div>
+  </section>
+
+  <section id="certifications" class="module">
+    <div class="module-label">MOD.06 — CERTIFICATIONS</div>
+    <ul class="cert-list">
+      <li><span>AI Fundamentals: Foundations for Understanding AI — IBM SkillsBuild</span><span class="c-date">Aug 2026</span></li>
+      <li><span>Project Management Fundamentals — IBM SkillsBuild</span><span class="c-date">Aug 2026</span></li>
+      <li><span>Introduction to Red Hat OpenShift AI (AI262F-RHA), Ver. 2.13 — Red Hat</span><span class="c-date">Jul 2026</span></li>
+      <li><span>Microsoft Azure Course Completion — Microsoft Elevate &amp; AICTE</span><span class="c-date">Jan 2026</span></li>
+      <li><span>Oracle Cloud Infrastructure AI Foundations Associate — Oracle</span><span class="c-date">Nov 2025</span></li>
+      <li><span>AWS Academy Machine Learning Foundations — AWS Academy</span><span class="c-date">Oct 2025</span></li>
+    </ul>
+  </section>
+
+  <section id="achievements" class="module">
+    <div class="module-label">MOD.07 — ACHIEVEMENTS</div>
+    <ul class="ach-list">
+      <li>Class Topper Award — April 2026</li>
+      <li>Team Leader, MSME Hackathon — led the team in developing and presenting a technical solution</li>
+    </ul>
+  </section>
+
+  <footer id="contact" class="module contact">
+    <div class="module-label">MOD.08 — CONTACT</div>
+    <h2>Building embedded and IoT systems that hold up outside the lab. Let's talk.</h2>
+    <p>Open to internships and entry-level roles in embedded systems, IoT, and hardware-adjacent security.</p>
+    <div class="hero-links">
+      <a class="btn primary" href="mailto:vignem1239@gmail.com">vignem1239@gmail.com</a>
+      <a class="btn" href="https://linkedin.com/in/p-vigneshwaran" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/vignesh2k6-tech" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <footer class="foot">
+    <span>VIGNESHWARAN P</span>
+    <span>SNS College of Technology · Coimbatore</span>
+  </footer>
+
+</div>
+
+<script>
+  const sections = [...document.querySelectorAll('.module, .hero')];
+  const dotsWrap = document.getElementById('railDots');
+  const fill = document.getElementById('railFill');
+
+  sections.forEach((sec, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'rail-dot';
+    dot.dataset.target = sec.id;
+    const label = sec.id.charAt(0).toUpperCase() + sec.id.slice(1);
+    dot.innerHTML = '<span class="tip">' + label + '</span>';
+    dot.addEventListener('click', () => {
+      document.getElementById(sec.id).scrollIntoView({behavior:'smooth'});
+    });
+    dotsWrap.appendChild(dot);
+  });
+
+  const dots = [...document.querySelectorAll('.rail-dot')];
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        dots.forEach(d => d.classList.remove('active'));
+        const active = dots.find(d => d.dataset.target === entry.target.id);
+        if (active) active.classList.add('active');
+        const idx = sections.findIndex(s => s.id === entry.target.id);
+        const pct = sections.length > 1 ? (idx / (sections.length - 1)) * 100 : 0;
+        fill.style.height = pct + '%';
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+
+  sections.forEach(sec => observer.observe(sec));
+</script>
+
+</body>
+</html>
